@@ -368,8 +368,8 @@ a:focus-visible {
   }
 }
 
-/* last logo before the comma has no margin (monad.svg already includes its own) */
-.logo:last-of-type {
+/* last logo before the comma has no margin (monad.svg already includes its own); :last-child, since a line can mix <img> and <a> logos */
+.logo:last-child {
   margin-right: 0;
 }
 
