@@ -383,11 +383,6 @@ a:focus-visible {
   height: 100%;
 }
 
-/* the image before a linked logo is no longer :last-of-type's last <img>'s neighbour rule; keep its margin */
-.logo:has(+ .logo-link) {
-  margin-right: 0.167em;
-}
-
 /* Switch after "fun". Sizes are design px at 96px type, so it scales with the headline */
 .switch {
   --u: calc(1em / 96);
