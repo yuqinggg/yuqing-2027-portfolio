@@ -23,6 +23,7 @@
   "homepage": "https://github.com/yuqinggg/yuqing-2023-portfolio#readme",
   "dependencies": {
     "dotenv": "^17.4.0",
+    "lucide-static": "^1.94.0",
     "tinify": "^1.8.2"
   },
   "devDependencies": {
