@@ -18,7 +18,8 @@
   // homepage hero: screen readers get the sentence once with the logo names, not letter by letter
   const lines = [...block.querySelectorAll(".line")];
   if (lines.length) {
-    const label = lines.flatMap((line) => [...line.childNodes]).map((n) => n.alt ?? n.textContent).join(" ");
+    // a logo wrapped in a link still gives its alt text
+    const label = lines.flatMap((line) => [...line.childNodes]).map((n) => n.alt ?? n.querySelector?.("img")?.alt ?? n.textContent).join(" ");
     block.setAttribute("aria-label", label.replace(/\s+/g, " ").replace(/ ,/g, ",").trim());
   }
 
@@ -77,7 +78,7 @@
     const items = [...block.querySelectorAll(".hero-photo, .logo, .switch, .about-photo")];
     const ends = items.map((el) => {
       const s = getComputedStyle(el);
-      return { width: s.width, marginLeft: s.marginLeft, marginRight: s.marginRight, gap: parseFloat(getComputedStyle(el.parentNode).columnGap) || 0 };
+      return { width: s.width, marginLeft: s.marginLeft, marginRight: s.marginRight, gap: parseFloat(getComputedStyle(el.closest(".line") || el.parentNode).columnGap) || 0 }; // the line, even when a link wraps the logo
     });
 
     // the block rises and the pictures grow while any paragraph lines are still coming in

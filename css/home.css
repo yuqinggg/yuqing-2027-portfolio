@@ -373,6 +373,16 @@ a:focus-visible {
   margin-right: 0;
 }
 
+/* A logo that links out: the link is the .logo box (size, spacing, intro animation) and the image fills it */
+.logo-link {
+  overflow: hidden; /* crops rather than squashes while the intro grows its width */
+}
+
+.logo-link img {
+  width: auto;
+  height: 100%;
+}
+
 /* Switch after "fun". Sizes are design px at 96px type, so it scales with the headline */
 .switch {
   --u: calc(1em / 96);
